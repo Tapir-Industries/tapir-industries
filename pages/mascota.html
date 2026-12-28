@@ -293,6 +293,22 @@
       outline-offset: 1px;
     }
 
+    /* En pantallas táctiles se agranda la zona que responde, sin mover el dibujo. */
+    @media (pointer: coarse) {
+      .gb-btn::before {
+        content: "";
+        position: absolute;
+        inset: -6px;
+      }
+
+      .dp-up::before { inset: -18px -8px 0; }
+      .dp-down::before { inset: 0 -8px -18px; }
+      .dp-left::before { inset: -8px 0 -8px -18px; }
+      .dp-right::before { inset: -8px -18px -8px 0; }
+      .btn-select::before,
+      .btn-start::before { inset: -16px -6px; }
+    }
+
     /* el D-pad se divide en 4 zonas dentro de su bbox */
     .gb-dpad {
       position: absolute;

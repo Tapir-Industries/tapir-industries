@@ -111,10 +111,15 @@
       margin-top: 12px;
     }
 
-    @media (max-width: 700px) {
+    .btn-movil { display: none; }
+
+    @media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
       .container { padding: 16px 12px 32px; }
       .hero { padding: 18px 16px; }
-      iframe { min-height: 70vh; }
+      /* Los navegadores móviles no muestran bien un PDF incrustado:
+         se oculta el visor y se abre a pantalla completa. */
+      .viewer, .note { display: none; }
+      .btn-movil { display: inline-flex; }
     }
   </style>
 </head>
@@ -124,6 +129,7 @@
       <h1>Catálogo Tapir</h1>
       <p>Esta página muestra el catálogo en formato web para que puedas consultarlo directamente desde el navegador.</p>
       <div class="actions">
+        <a class="btn btn-primary btn-movil" href="/catalogo-tapir.pdf">Ver catálogo</a>
         <a class="btn btn-primary" href="/catalogo-tapir.pdf" download>Descargar PDF</a>
         <a class="btn btn-secondary" href="./index.html">Volver al inicio</a>
       </div>

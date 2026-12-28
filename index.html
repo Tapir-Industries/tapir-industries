@@ -241,6 +241,10 @@ footer {
    
   }
   @media (max-width: 720px){
+    /* "Tapir Industries" desplegado debe caber en el ancho del celular. */
+    .logo-expandable .expanded-text{
+      font-size: min(50px, 9.5vw);
+    }
     div.logo{
       font-size: 50px;
     }
@@ -278,6 +282,19 @@ footer {
       clip-path: inset(50%);
       white-space: nowrap;
       border: 0;
+    }
+  </style>
+  <style>
+    /* Celular en horizontal: compactar para que los botones quepan. */
+    @media (orientation: landscape) and (max-height: 500px) {
+      .container { padding: 8px 20px; }
+      .container br { display: none; }
+      .container img.tp { width: 90px; height: 72px; }
+      .container div.logo { font-size: 46px; margin-bottom: 4px; }
+      .logo-expandable .expanded-text { font-size: inherit; }
+      .container p { margin: 4px 0 8px; }
+      .button-stack { margin-top: 0; }
+      .button-stack .button { padding-top: 8px; padding-bottom: 8px; }
     }
   </style>
 </head>
@@ -616,6 +633,8 @@ animate();
   <script>
     // Borrar contenido si se detecta DevTools
    function borrarContenido() {
+   // En teléfonos no se aplica: mantener el dedo presionado dispara "contextmenu".
+   if (window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600) return;
    document.body.innerHTML = `
     <style>/* From Uiverse.io by DipeshPun91 */ 
 .card {

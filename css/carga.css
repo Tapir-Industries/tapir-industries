@@ -18,7 +18,7 @@ body {
 }
 
 body {
-    overflow: hidden;
+    overflow-x: hidden;
     color: var(--blanco-tapir);
     background: var(--negro);
     font-family: Arial, Helvetica, sans-serif;
@@ -137,11 +137,41 @@ body {
         padding: 16px;
     }
 
+    /* zoom (y no transform) para que la caja también se reduzca y no desborde. */
     .tapir {
-        transform: scale(0.82);
+        transform: none;
+        zoom: 0.74;
     }
 
     .estado {
         margin-top: 0;
+    }
+}
+
+/* Celular en horizontal */
+@media (orientation: landscape) and (max-height: 500px) {
+    .escena {
+        padding: 8px 16px;
+    }
+
+    .escena::before {
+        display: none;
+    }
+
+    .loader {
+        gap: 6px;
+    }
+
+    .tapir {
+        transform: none;
+        zoom: 0.6;
+    }
+
+    .estado {
+        margin-top: 0;
+    }
+
+    .volver {
+        margin-top: 8px;
     }
 }

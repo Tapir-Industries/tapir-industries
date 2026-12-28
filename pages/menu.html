@@ -519,27 +519,46 @@
         }
     </style>
   <link rel="stylesheet" href="../css/fondo.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <script type="module" src="../src/header.js"></script>
 </head>
 <body>
-    <header>
-    <a href="../index.html">
-            <i data-lucide="arrow-big-left-dash" class="hd1 back-icon" title="Atrás" aria-hidden="true"></i>
-          </a>
-        <div class="header-top">
-            <!--div class="logo">TI</div-->
-            <h1 class="ti_h1">TAPIR INDUSTRIES</h1>
-        </div>
-        <div class="header-actions">     
-            <button id="themeToggle" class="toggle-btn" aria-pressed="false" title="Alternar modo claro/oscuro">
-                <i data-lucide="moon" class="theme-icon theme-icon--moon" aria-hidden="true"></i>
-                <i data-lucide="sun" class="theme-icon theme-icon--sun" aria-hidden="true"></i>
-                <span id="toggleLabel">Modo nocturno</span>
-            </button>
-            <a class="toggle-btn catalog-link" href="/catalogo-tapir.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir catálogo de Tapir Industries" title="Catálogo">
-                <i data-lucide="book-open" aria-hidden="true"></i>
-                <span>Catálogo</span>
-            </a>
-        </div> 
+    <header class="ti-header">
+      <a class="ti-btn" href="../index.html" aria-label="Volver al inicio" title="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      <h1 class="ti-marca">
+        <img src="../img/tapir.png" alt="">
+        <span>TAPIR INDUSTRIES</span>
+      </h1>
+      <a class="ti-btn ti-btn--whatsapp" href="https://wa.me/523350476514?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20con%20Tapir%20Industries." target="_blank" rel="noopener noreferrer" aria-label="Cotizar por WhatsApp" title="Cotizar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 8 19.5L3 21z"/><path d="M9 9c0 4 2 6 6 6l1-2-2.5-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1L10 7z"/></svg></a>
+      <button id="themeToggle" class="ti-btn" type="button" aria-pressed="false" title="Alternar modo claro/oscuro">
+        <svg class="ti-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ti-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></svg>
+        <span id="toggleLabel" class="ti-solo-lectores">Modo nocturno</span>
+      </button>
+      <a class="ti-btn ti-btn--catalogo" href="/catalogo-tapir.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir catálogo de Tapir Industries" title="Catálogo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.5 7 4 3 4.5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5v-14c-4-.5-7 0-9 1.5zM12 6v14"/></svg>
+          <span>Catálogo</span>
+        </a>
+        <details class="ti-menu">
+        <summary class="ti-btn" title="Menú">
+          <svg class="ti-icono-abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="ti-icono-cerrar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <span class="ti-texto-menu">Menú</span>
+        </summary>
+        <nav class="ti-panel" aria-label="Principal">
+          <a href="../index.html">Inicio</a>
+          <a href="menu.html" aria-current="page">Todos los servicios</a>
+          <a href="mantenimiento.html">Mantenimiento</a>
+          <a href="celulares.html">Celulares</a>
+          <a href="consolas.html">Consolas</a>
+          <a href="impresoras.html">Impresoras</a>
+          <a href="diseno.html">Diseño gráfico</a>
+          <a href="desarrollo.html">Desarrollo móvil y web</a>
+          <a href="fundadores.html">Nosotros</a>
+          <a href="/catalogo-tapir.pdf" target="_blank" rel="noopener noreferrer">Catálogo (PDF)</a>
+          <a class="ti-panel-whatsapp" href="https://wa.me/523350476514?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20con%20Tapir%20Industries." target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
+        </nav>
+      </details>
     </header>
 
      <section class="services-section container my-5">
@@ -1281,6 +1300,104 @@
             }
         }
 
+        /* Botón para ocultar o mostrar la mascota (mismo estilo que el encabezado) */
+        .mini-tapir-tab {
+            position: absolute;
+            left: 0;
+            bottom: calc(var(--gb-h) + 8px);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            background: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 8px;
+            box-shadow: 3px 3px 0 #000000;
+            color: #000000;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: transform 100ms ease, box-shadow 100ms ease;
+        }
+
+        /* Zona táctil de 48px sin agrandar el dibujo */
+        .mini-tapir-tab::before {
+            content: "";
+            position: absolute;
+            inset: -9px;
+        }
+
+        .mini-tapir-tab:hover {
+            background: #ffbd59;
+        }
+
+        .mini-tapir-tab:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 #000000;
+        }
+
+        .mini-tapir-tab svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 3;
+            stroke-linecap: round;
+        }
+
+        .mini-tapir-tab img,
+        .mini-tapir-widget.is-hidden .mini-tapir-tab svg {
+            display: none;
+        }
+
+        .mini-tapir-widget.is-hidden .mini-tapir-tab img {
+            display: block;
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+        }
+
+        :root[data-theme='dark'] .mini-tapir-tab {
+            background: #0b1220;
+            border-color: #f8fafc;
+            box-shadow: 3px 3px 0 #f8fafc;
+            color: #f8fafc;
+        }
+
+        :root[data-theme='dark'] .mini-tapir-tab:hover {
+            background: #ffbd59;
+            color: #000000;
+        }
+
+        .mini-tapir-button,
+        .mini-tapir-talk {
+            transition-property: transform, filter, opacity, visibility;
+            transition-duration: 180ms;
+        }
+
+        /* Oculta: la consola sale por la izquierda y solo queda la pestaña. */
+        .mini-tapir-widget.is-hidden .mini-tapir-button,
+        .mini-tapir-widget.is-hidden .mini-tapir-talk {
+            visibility: hidden;
+            opacity: 0;
+            transform: translateX(-160px);
+            pointer-events: none;
+        }
+
+        .mini-tapir-widget.is-hidden .mini-tapir-tab {
+            bottom: 0;
+            width: 48px;
+            height: 48px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mini-tapir-button,
+            .mini-tapir-talk {
+                transition: none;
+            }
+        }
+
         @media (max-width: 520px) {
             .mini-tapir-widget {
                 --gb-w: 104px;
@@ -1442,6 +1559,10 @@
             </span>
         </button>
         <p class="mini-tapir-talk" aria-live="polite">Hola, reviso la ruta contigo.</p>
+        <button class="mini-tapir-tab" type="button" aria-expanded="true" aria-label="Ocultar mascota" title="Ocultar mascota">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            <img src="../img/tapir.png" alt="">
+        </button>
     </aside>
 <script>
 const canvas = document.getElementById('exa');
@@ -1609,6 +1730,30 @@ animate();
 
       requestAnimationFrame(animateTapir);
     }
+
+    // Ocultar / mostrar la mascota. Se recuerda la elección del visitante.
+    const tab = widget.querySelector('.mini-tapir-tab');
+    const hiddenKey = 'tapir-mascota-oculta';
+
+    function setHidden(hidden) {
+      widget.classList.toggle('is-hidden', hidden);
+      tab.setAttribute('aria-expanded', String(!hidden));
+      const texto = hidden ? 'Mostrar mascota' : 'Ocultar mascota';
+      tab.setAttribute('aria-label', texto);
+      tab.title = texto;
+    }
+
+    try {
+      setHidden(localStorage.getItem(hiddenKey) === '1');
+    } catch (e) { /* sin almacenamiento: se muestra */ }
+
+    tab.addEventListener('click', () => {
+      const hidden = !widget.classList.contains('is-hidden');
+      setHidden(hidden);
+      try {
+        localStorage.setItem(hiddenKey, hidden ? '1' : '0');
+      } catch (e) { /* la elección solo dura esta visita */ }
+    });
 
     button.addEventListener('click', nextMessage);
     button.addEventListener('mouseenter', () => {
@@ -1779,6 +1924,8 @@ animate();
   <script>
     // Borrar contenido si se detecta DevTools
    function borrarContenido() {
+   // En teléfonos no se aplica: mantener el dedo presionado dispara "contextmenu".
+   if (window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600) return;
    document.body.innerHTML = `
     <style>/* From Uiverse.io by DipeshPun91 */ 
 .card {

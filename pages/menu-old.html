@@ -763,6 +763,8 @@ animate();
 <script>
     // Borrar contenido si se detecta DevTools
    function borrarContenido() {
+   // En teléfonos no se aplica: mantener el dedo presionado dispara "contextmenu".
+   if (window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600) return;
    document.body.innerHTML = `
     <style>/* From Uiverse.io by DipeshPun91 */ 
 .card {
