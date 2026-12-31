@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script src="/tema.js"></script>
   <!-- noindex: copia o página interna, ver notes/seo-metadatos.txt -->
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -811,12 +812,11 @@
       /* ---------------- tema ---------------- */
       const root = document.documentElement;
       document.getElementById('themeToggle').addEventListener('click', () => {
-        root.setAttribute('data-theme',
-          root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme-preference', next); } catch (e) {}
       });
-      const hour = new Date().getHours();
-      if (hour < 7 || hour >= 18) {
-        root.setAttribute('data-theme', 'dark');
+      if (root.getAttribute('data-theme') === 'dark') {
         shell = 1;                       // la carcasa índigo acompaña al modo noche
       }
 

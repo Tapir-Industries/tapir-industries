@@ -14,8 +14,7 @@
    Se usa una capa con position: fixed en vez de
    background-attachment: fixed porque iOS no respeta lo segundo.
 
-   El velo se ajusta por página con la variable --fondo-velo
-   (ver css/servicio.css).
+   El velo se ajusta por página con la variable --fondo-velo.
 
    Detalles: notes/fondo-animado.txt
    ============================================================ */

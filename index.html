@@ -112,16 +112,17 @@
      que compensaba el <br>. */
   .tp{
     display: block;
-    width: 200px;
-    height: 160px;
+    width: min(240px, 65vw);
+    height: min(220px, 30vh);
+    object-fit: contain;
     margin: 0 auto;
+    filter: drop-shadow(0 0 10px #FFA500);
   }
 
   /* Efecto cortina para TI → Tapir Industries */
   .logo-expandable {
     position: relative;
     display: inline-block;
-    cursor: pointer;
     transition: all 0.3s ease;
   }
 
@@ -218,10 +219,6 @@ footer {
     div.logo{
       font-size: 46px;
     }
-    img.tp{
-      height: 80px;
-      width: 90px;
-    }
     a.button{
       font-size: 10px;
     }
@@ -248,14 +245,22 @@ footer {
     div.logo{
       font-size: 50px;
     }
-    
-    img.tp{
-      height: 80px;
-      width: 90px;
-    }
      a.button{
       font-size: 10px;
     }
+  }
+  /* La cortina se abre sola y despacio. */
+  .logo-expandable .letter{
+    transition: opacity 0.8s ease, max-width 1s ease;
+  }
+  .logo-expandable .expanded-text{
+    transition: opacity 1.2s ease, transform 1.8s ease-in-out;
+  }
+  .logo-expandable .expanded-part{
+    transition: max-width 2.5s ease-in-out;
+  }
+  .logo-expandable .space{
+    transition: width 1s ease 0.6s;
   }
   </style>
   <meta name="description" content="Servicio técnico, reparación y mantenimiento de computadoras, celulares, consolas e impresoras en Tepic y San Cayetano. Cotiza por WhatsApp con Tapir Industries.">
@@ -351,10 +356,8 @@ footer {
     // Efecto cortina TI → Tapir Industries
     const logoTI = document.getElementById('logoTI');
     
-    logoTI.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.classList.toggle('expanded');
-    });
+    // El nombre se despliega solo, después de una breve espera.
+    setTimeout(() => logoTI.classList.add('expanded'), 1500);
   </script>
 
     <!--style>

@@ -24,12 +24,6 @@
     }
   }
 
-  function preferenciaDelSistema() {
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
-  }
-
   function aplicar(tema) {
     var oscuro = tema === 'dark';
     raiz.setAttribute('data-theme', oscuro ? 'dark' : 'light');
@@ -39,9 +33,8 @@
     if (etiqueta) etiqueta.textContent = oscuro ? 'Modo claro' : 'Modo nocturno';
   }
 
-  // Un solo criterio: lo guardado manda sobre el sistema. Sin ajuste por hora,
-  // para no pisar la elección del usuario en cada recarga.
-  aplicar(preferenciaGuardada() || preferenciaDelSistema());
+  // Elección guardada > hora del día (ver public/tema.js).
+  aplicar(window.temaPreferido());
 
   if (boton) {
     boton.addEventListener('click', function () {
@@ -52,14 +45,6 @@
       } catch (e) {
         /* almacenamiento no disponible: el tema solo dura esta visita */
       }
-    });
-  }
-
-  // Si el sistema cambia y el usuario no ha elegido nada, se sigue al sistema.
-  if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-      if (preferenciaGuardada()) return;
-      aplicar(e.matches ? 'dark' : 'light');
     });
   }
 })();

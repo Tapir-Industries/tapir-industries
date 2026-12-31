@@ -2,6 +2,7 @@
 <html lang="es" data-theme="light">
 <head>
     <meta charset="UTF-8">
+  <script src="/tema.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO: ver notes/seo-metadatos.txt -->
     <title>Reparación de controles y joysticks | Tapir Industries</title>
@@ -1008,24 +1009,6 @@ animate();
 </script>  
 
 
-    <script>
-  function setThemeByTime() {
-    const root = document.documentElement;
-    const now = new Date();
-    const hour = now.getHours();
-
-    // De 7:00 a 17:59 → modo día (light)
-    // De 18:00 a 6:59 → modo noche (dark)
-    if (hour >= 7 && hour < 18) {
-      root.setAttribute('data-theme', 'light');
-    } else {
-      root.setAttribute('data-theme', 'dark');
-    }
-  }
-
-  // Ejecutamos la función al cargar la página
-  window.onload = setThemeByTime;
-</script>
   <!--DARK-->
  <script>
     function toggleTheme() {
@@ -1046,11 +1029,6 @@ animate();
         try{ return localStorage.getItem(storageKey); }catch(e){ return null; }
       }
 
-      // Detecta preferencia del sistema
-      function getSystemPreference(){
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-
       function applyTheme(theme){
         if(theme === 'dark'){
           root.setAttribute('data-theme','dark');
@@ -1067,10 +1045,8 @@ animate();
         try{ localStorage.setItem(storageKey, theme); }catch(e){/* silenciar si el almacenamiento falla */}
       }
 
-      // Inicialización: preferencia almacenada > preferencia del sistema > claro
-      const stored = getStoredPreference();
-      const initial = stored || getSystemPreference() || 'light';
-      applyTheme(initial);
+      // Inicialización: elección guardada > hora del día (ver public/tema.js)
+      applyTheme(window.temaPreferido());
 
       // Listener del botón
       toggle.addEventListener('click', () => {
@@ -1088,14 +1064,6 @@ animate();
         }
       });
 
-      // Si el usuario cambia la preferencia del sistema en tiempo real, puede respetarse
-      if(window.matchMedia){
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-          // Si el usuario ya guardó una preferencia, no sobrescribimos
-          if(getStoredPreference()) return;
-          applyTheme(e.matches ? 'dark' : 'light');
-        });
-      }
 
     })();
   </script>
@@ -1494,5 +1462,9 @@ animate();
   </script>
   
     
+  <footer class="pie">
+    <p><a href="../pages/menu.html">Volver a todos los servicios</a></p>
+    <p>&copy; 2026 Tapir Industries</p>
+  </footer>
 </body>
 </html>

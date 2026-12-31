@@ -25,8 +25,8 @@ Dos capas fijas detrás del contenido:
 - <body> queda transparente (selector ":root body", que gana a las reglas de
   cada página y de Bootstrap).
 - Se usa position: fixed y no background-attachment: fixed, que iOS no respeta.
-- El velo se cambia con la variable --fondo-velo. css/servicio.css lo pone al
-  78 % de opacidad porque esas páginas tienen texto directo sobre el fondo.
+- El velo se cambia con la variable --fondo-velo. Hoy ninguna página lo
+  cambia; los títulos sueltos llevan su propio recuadro (.titulo-seccion).
 
 Páginas que lo usan (todas en pages/):
   menu, menu3, celulares, consolas, mantenimiento, fundadores,

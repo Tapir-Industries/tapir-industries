@@ -2,6 +2,7 @@
 <html lang="es" data-theme="light">
 <head>
     <meta charset="UTF-8">
+  <script src="/tema.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO: ver notes/seo-metadatos.txt -->
     <title>Servicios de tecnología y diseño en Tepic | Tapir Industries</title>
@@ -701,7 +702,7 @@
         </div>
     </section>
 
-    <section id="resenas" class="brand-section reviews-section container">
+    <section id="resenas" class="brand-section reviews-section">
         <div class="section-heading">
             <div class="section-kicker">
                 <i data-lucide="message-circle-heart" class="section-kicker-icon" aria-hidden="true"></i>
@@ -710,7 +711,8 @@
             <h2>Clientes que nos recomiendan</h2>
             <p class="section-note">Opiniones publicadas en nuestra página de Facebook.</p>
         </div>
-        <div class="reviews-grid">
+        <!-- Para agregar una reseña, copia un bloque "article" completo. -->
+        <div class="reviews-grid" id="reviews-track" tabindex="0" aria-label="Reseñas de clientes">
             <article class="review-card">
                 <div class="review-stars" aria-label="5 de 5 estrellas">
                     <i data-lucide="star" class="review-star-icon" aria-hidden="true"></i>
@@ -742,6 +744,29 @@
                 <span class="review-source">Reseña de Facebook</span>
             </article>
         </div>
+        <div class="reviews-nav" hidden>
+            <button type="button" data-dir="-1" aria-label="Reseñas anteriores">&#8249;</button>
+            <button type="button" data-dir="1" aria-label="Reseñas siguientes">&#8250;</button>
+        </div>
+        <script>
+          (() => {
+            const track = document.getElementById('reviews-track');
+            const nav = track.nextElementSibling;
+            // Las flechas solo aparecen si hay más reseñas de las que caben.
+            const update = () => { nav.hidden = track.scrollWidth <= track.clientWidth + 1; };
+            nav.addEventListener('click', (event) => {
+              const button = event.target.closest('button');
+              if (!button) return;
+              const dir = Number(button.dataset.dir);
+              const max = track.scrollWidth - track.clientWidth;
+              // Al llegar a un extremo, da la vuelta.
+              if (dir > 0 && track.scrollLeft >= max - 2) track.scrollTo({ left: 0 });
+              else if (dir < 0 && track.scrollLeft <= 2) track.scrollTo({ left: max });
+              else track.scrollBy({ left: dir * (track.firstElementChild.offsetWidth + 22) });
+            });
+            new ResizeObserver(update).observe(track);
+          })();
+        </script>
     </section>
 
     <section id="contacto" class="brand-section cta-section container">
@@ -794,12 +819,8 @@
                     <div class="footer-panel p-4 rounded-4 border text-start">
                         <h2 class="footer-title h5 fw-bold mb-3">
                             <i data-lucide="truck" class="footer-icon footer-icon--title" aria-hidden="true"></i>
-                            <span>Servicio a domicilio</span>
+                            <span>Servicio a domicilio, llevamos la reparación hasta tu casa u oficina.</span>
                         </h2>
-                        <p class="footer-line mb-2 fw-semibold">
-                            <i data-lucide="truck" class="footer-icon" aria-hidden="true"></i>
-                            <span>Llevamos la reparación hasta tu casa u oficina.</span>
-                        </p>
                         <p class="footer-line mb-1">
                             <i data-lucide="map-pin" class="footer-icon" aria-hidden="true"></i>
                             <span><strong>Ubicaciones:</strong> Tepic y San Cayetano, Nayarit.</span>
@@ -808,11 +829,11 @@
                             <svg class="footer-icon whatsapp-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.25 8.24a8.23 8.23 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.26-8.24Zm-2.9 4.16c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.31-.74-1.79-.19-.46-.39-.4-.54-.41h-.46Z"/></svg>
                             <span><strong>WhatsApp:</strong>
                                 <a href="https://wa.me/523350476514?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20con%20Tapir%20Industries."
-                                   target="_blank" rel="noopener">33 5047 6514</a></span>
+                                   target="_blank" rel="noopener" style="color: inherit; text-decoration: underline; font-weight: normal;">33 5047 6514</a></span>
                         </p>
                         <p class="footer-line mb-1">
                             <i data-lucide="mail" class="footer-icon" aria-hidden="true"></i>
-                            <span><strong>Email:</strong> contacto@tapirindustries.com</span>
+                            <span><strong>Email:</strong> <a href="mailto:tapir.industries@gmail.com" style="color: inherit; text-decoration: underline; font-weight: normal;">tapir.industries@gmail.com</a></span>
                         </p>
                         <p class="footer-line mb-1">
                             <i data-lucide="clock" class="footer-icon" aria-hidden="true"></i>
@@ -1135,6 +1156,215 @@
         :root[data-theme='dark'] .cta-panel {
             border-color: var(--blanco-palido);
             box-shadow: 12px 12px 0 var(--blanco-palido);
+        }
+
+        /* Carrusel de reseñas, a todo lo ancho. */
+        #resenas .reviews-grid {
+            display: flex;
+            gap: 22px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scroll-padding-inline: clamp(1rem, 4vw, 3rem);
+            padding: 4px clamp(1rem, 4vw, 3rem) 16px;
+            margin-inline: calc(-1 * clamp(1rem, 4vw, 3rem));
+            scrollbar-width: none;
+        }
+
+        #resenas .review-card {
+            flex: 0 0 min(360px, 85%);
+            scroll-snap-align: start;
+        }
+
+        /* Si caben todas, quedan centradas. */
+        #resenas .review-card:first-child {
+            margin-left: auto;
+        }
+
+        #resenas .review-card:last-child {
+            margin-right: auto;
+        }
+
+        .reviews-nav {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .reviews-nav[hidden] {
+            display: none;
+        }
+
+        .reviews-nav button {
+            width: 44px;
+            height: 44px;
+            border: 1px solid #92400E;
+            border-radius: 50%;
+            background: #FBBF24;
+            color: #111827;
+            font-size: 1.8rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #resenas .reviews-grid {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Reseñas: fondo oscuro translúcido para leer sobre la animación.
+           Se usa #resenas para que gane en tema claro y oscuro. */
+        #resenas .section-heading {
+            width: fit-content;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 18px clamp(18px, 4vw, 36px);
+            background: rgba(15, 18, 36, 0.72);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            border-radius: 16px;
+        }
+
+        #resenas .section-heading h2 {
+            color: #FFFFFF;
+        }
+
+        #resenas .section-note {
+            color: #E2E8F0;
+            font-weight: 600;
+        }
+
+        #resenas .section-heading h2,
+        #resenas .section-note {
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 24px rgba(10, 12, 28, 0.85);
+        }
+
+        #resenas .section-kicker {
+            padding: 6px 14px;
+            color: #FBBF24;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-radius: 999px;
+        }
+
+        #resenas .review-card {
+            background: rgba(15, 23, 42, 0.78);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            color: #F8FAFC;
+        }
+
+        #resenas .review-card p,
+        #resenas .review-card strong {
+            color: #F8FAFC;
+        }
+
+        #resenas .review-card span {
+            color: #CBD5E1;
+        }
+
+        #resenas .review-card .review-stars,
+        #resenas .review-card .review-stars span {
+            color: #FBBF24;
+        }
+
+        #resenas .review-source {
+            opacity: 1;
+        }
+
+        /* Versión clara. La etiqueta "RESEÑAS" es igual en los dos temas. */
+        :root[data-theme='light'] #resenas .section-heading,
+        :root[data-theme='light'] #resenas .review-card {
+            background: rgba(255, 248, 240, 0.86);
+            border: 1px solid rgba(15, 23, 42, 0.18);
+            color: #111827;
+        }
+
+        :root[data-theme='light'] #resenas .section-heading h2,
+        :root[data-theme='light'] #resenas .section-note {
+            text-shadow: none;
+        }
+
+        :root[data-theme='light'] #resenas .section-heading h2,
+        :root[data-theme='light'] #resenas .review-card p,
+        :root[data-theme='light'] #resenas .review-card strong {
+            color: #111827;
+        }
+
+        :root[data-theme='light'] #resenas .section-note,
+        :root[data-theme='light'] #resenas .review-card span {
+            color: #334155;
+        }
+
+        /* Estrellas doradas; el contorno las separa del fondo crema. */
+        :root[data-theme='light'] #resenas .review-card .review-stars span {
+            color: #111827;
+        }
+
+        :root[data-theme='light'] #resenas .review-star-icon {
+            color: #FBBF24;
+            stroke: #92400E;
+            stroke-width: 1.2;
+        }
+
+        /* En claro la etiqueta va dorada, sin relleno oscuro. */
+        :root[data-theme='light'] #resenas .section-kicker {
+            color: #111827;
+            background: #FBBF24;
+            border-color: #92400E;
+        }
+
+        :root[data-theme='light'] #resenas .section-kicker-icon path:last-child {
+            fill: #FBBF24;
+            stroke: #FBBF24;
+        }
+
+        /* Icono de la etiqueta relleno, con el corazón en oscuro. */
+        #resenas .section-kicker-icon {
+            fill: currentColor;
+        }
+
+        #resenas .section-kicker-icon path:last-child {
+            fill: #0F172A;
+            stroke: #0F172A;
+            stroke-width: 1;
+        }
+
+        /* Pie de página: mismo fondo translúcido que las reseñas. */
+        :root footer.footer-section .footer-panel,
+        :root footer.footer-section .footer-copy {
+            background: rgba(15, 23, 42, 0.78);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            color: #F8FAFC;
+        }
+
+        :root footer.footer-section .footer-copy {
+            width: fit-content;
+            margin: 0 auto 16px;
+            padding: 8px 18px !important;
+            border-radius: 999px !important;
+        }
+
+        :root footer.footer-section .footer-title,
+        :root footer.footer-section .footer-line,
+        :root footer.footer-section .footer-line strong {
+            color: inherit;
+        }
+
+        :root[data-theme='light'] footer.footer-section .footer-panel,
+        :root[data-theme='light'] footer.footer-section .footer-copy {
+            background: rgba(255, 248, 240, 0.86);
+            border-color: rgba(15, 23, 42, 0.18) !important;
+            color: #111827;
         }
 
         @media (max-width: 900px) {
@@ -1782,24 +2012,6 @@ animate();
 </script>
 
 
-    <script>
-  function setThemeByTime() {
-    const root = document.documentElement;
-    const now = new Date();
-    const hour = now.getHours();
-
-    // De 7:00 a 17:59 → modo día (light)
-    // De 18:00 a 6:59 → modo noche (dark)
-    if (hour >= 7 && hour < 18) {
-      root.setAttribute('data-theme', 'light');
-    } else {
-      root.setAttribute('data-theme', 'dark');
-    }
-  }
-
-  // Ejecutamos la función al cargar la página
-  window.onload = setThemeByTime;
-</script>
   <!--DARK-->
  <script>
     function toggleTheme() {
@@ -1820,11 +2032,6 @@ animate();
         try{ return localStorage.getItem(storageKey); }catch(e){ return null; }
       }
 
-      // Detecta preferencia del sistema
-      function getSystemPreference(){
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-
       function applyTheme(theme){
         if(theme === 'dark'){
           root.setAttribute('data-theme','dark');
@@ -1843,10 +2050,8 @@ animate();
         try{ localStorage.setItem(storageKey, theme); }catch(e){/* silenciar si el almacenamiento falla */}
       }
 
-      // Inicialización: preferencia almacenada > preferencia del sistema > claro
-      const stored = getStoredPreference();
-      const initial = stored || getSystemPreference() || 'light';
-      applyTheme(initial);
+      // Inicialización: elección guardada > hora del día (ver public/tema.js)
+      applyTheme(window.temaPreferido());
 
       // Listener del botón
       toggle.addEventListener('click', () => {
@@ -1864,14 +2069,6 @@ animate();
         }
       });
 
-      // Si el usuario cambia la preferencia del sistema en tiempo real, puede respetarse
-      if(window.matchMedia){
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-          // Si el usuario ya guardó una preferencia, no sobrescribimos
-          if(getStoredPreference()) return;
-          applyTheme(e.matches ? 'dark' : 'light');
-        });
-      }
 
     })();
   </script>
